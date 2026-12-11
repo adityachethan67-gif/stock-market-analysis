@@ -1,146 +1,74 @@
-# stock-market-analysis
-# Stock Market Analysis Using Python
+Stock Market Analysis Using Python
+Project Overview
+This project analyzes historical stock market data for Apple (AAPL), Microsoft (MSFT), and Tesla (TSLA) using Python, Pandas, Matplotlib, and yFinance.
 
-## Project Overview
+Week 1: Exploratory Data Analysis
+Tasks Completed
+ Downloaded 2 years of historical stock data using yFinance
 
-This project analyzes historical stock market data using Python and the yfinance library. The analysis includes data collection, visualization, daily return calculations, moving averages, and volatility comparison for multiple stocks.
+Inspected the dataset using .head() and .info()
 
-### Stocks Analyzed
+Verified the index as a DatetimeIndex
 
-- Apple (AAPL)
-- Microsoft (MSFT)
-- Tesla (TSLA)
+Visualized closing prices for AAPL, MSFT, and TSLA
 
----
+Calculated daily percentage returns
 
-## Libraries Used
+Created a histogram of Tesla daily returns
 
-- yfinance
-- pandas
-- matplotlib
+Calculated 20-day and 50-day moving averages
 
-Install dependencies:
+Compared stock volatility using standard deviation
 
-```bash
-pip install yfinance pandas matplotlib
-```
+Key Findings
+TSLA showed the highest volatility among the selected stocks.
+AAPL and MSFT demonstrated relatively stable price movements.
+Moving averages helped identify longer-term trends by smoothing short-term fluctuations.
+Week 2: Feature Engineering & Signal Analysis
+Tasks Completed
+Checked for missing trading days and documented handling decisions
 
-or
+Created an add_features() function
 
-```bash
-python -m pip install yfinance pandas matplotlib
-```
+Added:
 
----
+return_1d
+ma_20
+ma_50
+lag_1
+Generated moving-average crossover signals
 
-## Objectives
+Created:
 
-1. Download 2 years of daily stock data.
-2. Inspect the dataset using `.head()` and `.info()`.
-3. Verify the index is a DatetimeIndex.
-4. Plot stock closing prices.
-5. Calculate daily percentage returns.
-6. Plot a return distribution histogram.
-7. Create 20-day and 50-day moving averages.
-8. Compare stock volatility using standard deviation.
+Bullish Signal (1)
+Bearish Signal (-1)
+Counted bullish and bearish signals for each stock
 
----
+Visualized crossover signals on price charts
 
-## Python Code
+Exported engineered datasets to CSV files
 
-```python
-import yfinance as yf
-import pandas as pd
-import matplotlib.pyplot as plt
+Key Findings
+Moving-average crossovers successfully identified potential trend changes.
+Signal visualizations confirmed accurate crossover detection.
+Feature-engineered datasets are ready for future machine learning and forecasting projects.
 
-tickers = ["AAPL", "MSFT", "TSLA"]
+Technologies Used
+Python
+Pandas
+Matplotlib
+NumPy
+yFinance
+Jupyter Notebook
 
-data = yf.download(
-    tickers,
-    period="2y",
-    auto_adjust=True
-)
+Files Included
+Stock_Market_Analysis.ipynb
+README.md
+requirements.txt
+data/
+├── AAPL_features.csv
+├── MSFT_features.csv
+└── TSLA_features.csv
 
-print(data.head())
-print(data.info())
-
-print(type(data.index))
-
-close_prices = data["Close"]
-
-plt.figure(figsize=(12,6))
-
-for ticker in tickers:
-    plt.plot(close_prices.index,
-             close_prices[ticker],
-             label=ticker)
-
-plt.title("Closing Prices Over Time")
-plt.xlabel("Date")
-plt.ylabel("Price (USD)")
-plt.legend()
-plt.grid(True)
-plt.show()
-
-returns = close_prices.pct_change()
-
-plt.figure(figsize=(10,5))
-returns["TSLA"].dropna().hist(
-    bins=50,
-    edgecolor="black"
-)
-
-plt.title("Distribution of Daily Returns - TSLA")
-plt.xlabel("Daily Return")
-plt.ylabel("Frequency")
-plt.show()
-
-aapl = close_prices["AAPL"]
-
-ma20 = aapl.rolling(window=20).mean()
-ma50 = aapl.rolling(window=50).mean()
-
-plt.figure(figsize=(12,6))
-
-plt.plot(aapl.index, aapl, label="AAPL Close")
-plt.plot(ma20.index, ma20, label="20-Day MA")
-plt.plot(ma50.index, ma50, label="50-Day MA")
-
-plt.title("AAPL Price with Moving Averages")
-plt.xlabel("Date")
-plt.ylabel("Price (USD)")
-plt.legend()
-plt.grid(True)
-
-plt.show()
-
-volatility = returns.std()
-
-volatility_table = pd.DataFrame({
-    "Ticker": volatility.index,
-    "Volatility": volatility.values
-})
-
-volatility_table = volatility_table.sort_values(
-    by="Volatility",
-    ascending=False
-)
-
-print(volatility_table)
-```
-
----
-
-## Analysis
-
-Based on the standard deviation of daily returns, TSLA typically exhibits higher volatility than AAPL and MSFT. The wider distribution of Tesla's daily returns indicates larger day-to-day price movements.
-
-AAPL and MSFT generally show smoother price trends and lower volatility. Moving-average analysis helps identify longer-term trends by reducing short-term fluctuations.
-
-Historical performance does not guarantee future results.
-
-## Disclaimer
-
-**This project is for educational purposes only and does not constitute financial advice.**
-
-
+Disclaimer
+This project is for educational purposes only and does not constitute financial advice.
