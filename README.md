@@ -68,6 +68,36 @@ This project analyzes historical stock market data for Apple (AAPL), Microsoft (
 
 ---
 
+## Week 3: Stock Price Prediction Using Machine Learning
+
+### Tasks Completed
+
+- Created next-day closing price prediction targets.
+- Selected features from Week 2.
+- Split data chronologically into training and testing sets.
+- Implemented Linear Regression for stock price prediction.
+- Established a naive baseline using the current closing price.
+- Evaluated models using MAE and RMSE.
+- Implemented Random Forest Regression.
+- Compared model predictions against actual closing prices.
+- Evaluated prediction performance across AAPL, MSFT, and TSLA.
+
+### Models Implemented
+
+1. Naive Baseline
+2. Linear Regression
+3. Random Forest Regressor
+
+### Key Learning
+
+This project demonstrates how supervised machine learning can be applied to historical stock market data.
+
+Comparing machine learning models against a naive baseline helps determine whether additional modeling complexity provides measurable predictive improvements.
+
+### Disclaimer
+
+This analysis is for educational purposes only and does not constitute financial advice.
+
 ## Technologies Used
 
 - Python
@@ -76,6 +106,7 @@ This project analyzes historical stock market data for Apple (AAPL), Microsoft (
 - NumPy
 - yFinance
 - Jupyter Notebook
+- scikit-learn
 
 ---
 
